@@ -125,7 +125,7 @@
   )
 )
 
-yment
+;; Complete payment
 (define-public (complete-payment (payment-id uint))
   (let ((payment (unwrap! (map-get? payments { id: payment-id }) ERR-NO-PAYMENT)))
     (asserts! (is-eq tx-sender (get from payment)) ERR-NO-AUTH)
@@ -189,4 +189,23 @@ yment
       (ok true)
     )
   )
+)
+
+;; Query trust profile
+(define-read-only (get-trust-profile (address principal))
+  (default-to {
+    cumulative-score: u0,
+    deal-count: u0,
+  }
+    (map-get? trust-profiles { address: address })
+  )
+)
+
+;; Get payment details
+(define-read-only (get-payment-info (payment-id uint))
+  (map-get? payments { id: payment-id })
+)
+;; Query deal information
+(define-read-only (get-deal-info (deal-id uint))
+  (map-get? deals { deal-id: deal-id })
 )
