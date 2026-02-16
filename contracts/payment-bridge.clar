@@ -32,3 +32,39 @@
     (not (is-eq counterparty ADMIN))
   )
 )
+
+;; Payment counter
+(define-data-var payment-id-counter uint u1)
+;; (define-data-var user principal 'SP3X1Q4Z2F5J7Y6G9K8H9F5J4D5J4D5J4D5J4D5J4D5J4D)
+(define-private (validate-deal-id (deal-id uint))
+  (and
+    (> deal-id u0)
+    (< deal-id (var-get deal-counter))
+  )
+)
+
+;;;;  Create new payment
+;; (define-public (create-payment 
+;;   (recipient principal) 
+;;   (amount uint)))
+;; Deal storage
+(define-map deals
+  { deal-id: uint }
+  {
+    initiator: principal,
+    counterparty: principal,
+    value: uint,
+    state: (string-ascii 20),
+    timestamp: uint,
+    trust-score: uint,
+  }
+)
+
+;; Trust profiles
+(define-map trust-profiles
+  { address: principal }
+  {
+    cumulative-score: uint,
+    deal-count: uint,
+  }
+)
